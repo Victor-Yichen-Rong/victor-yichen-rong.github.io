@@ -1,0 +1,5 @@
+<header class="section-title">
+<h1>{{ .Title }}</h1>
+{{ with .Params.subtitle }}<p class="subtitle">{{ . }}</p>{{ end }}
+{{ with .Description }}<p>{{ . }}</p>{{ end }}
+</header>

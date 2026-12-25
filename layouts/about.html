@@ -1,0 +1,7 @@
+{{ define "main" }}
+<article class="post-single">
+{{ partial "title.html" . }}
+<div class="post-content md-content">{{ .Content }}</div>
+<a class="more" href="{{ "categories/" | relLangURL }}">{{ i18n "back" }} →</a>
+</article>
+{{ end }}

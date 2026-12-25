@@ -1,0 +1,13 @@
+{{ define "main" }}
+{{ partial "title.html" . }}
+{{ $pages := where site.RegularPages "Section" "posts" }}
+{{ range $pages.GroupByDate "2006" }}
+<section class="year"><h2>{{ .Key }}</h2>
+{{ range .Pages.GroupByDate "01" }}
+<h3>{{ (index .Pages 0).Date | time.Format (cond (eq site.Language.Lang "zh") "1 月" "January") }}</h3>
+{{ partial "entries.html" .Pages }}
+{{ end }}</section>
+{{ else }}
+{{ partial "empty.html" . }}
+{{ end }}
+{{ end }}

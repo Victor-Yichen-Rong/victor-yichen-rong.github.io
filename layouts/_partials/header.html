@@ -1,0 +1,18 @@
+<a class="skip" href="#reading">{{ i18n "skip" }}</a>
+<header class="mast"><nav aria-label="{{ i18n "menuLabel" }}">
+<a class="brand" href="{{ site.Home.RelPermalink }}">{{ partial "glyph.html" "book" }}{{ site.Title }}</a>
+<div class="links">
+{{ range slice (slice "home" "") (slice "sections" "categories/") (slice "archive" "archives/") (slice "tags" "tags/") (slice "about" "about/") }}
+  {{ $url := index . 1 | relLangURL }}
+  <a href="{{ $url }}" {{ if eq $.RelPermalink $url }}aria-current="page"{{ end }}>{{ i18n (index . 0) }}</a>
+{{ end }}
+</div>
+<div class="tools">
+  <a aria-label="{{ i18n "search" }}" title="{{ i18n "search" }}" href="{{ "search/" | relLangURL }}">{{ partial "glyph.html" "search-icon" }}</a>
+  <button id="theme-toggle" title="{{ i18n "toggle" }}" aria-label="{{ i18n "toggle" }}">{{ partial "glyph.html" "moon" }}{{ partial "glyph.html" "sun" }}</button>
+  {{ $target := index site.Home.Translations 0 }}
+  {{ with .Translations }}{{ $target = index . 0 }}{{ end }}
+  <a class="lang" href="{{ $target.RelPermalink }}" hreflang="{{ $target.Lang }}" title="{{ if .Translations }}{{ $target.Language.Label }}{{ else }}{{ i18n "otherHome" }}{{ end }}">{{ if eq $target.Lang "en" }}EN{{ else }}中文{{ end }}</a>
+</div>
+</nav></header>
+<span id="reading" tabindex="-1"></span>

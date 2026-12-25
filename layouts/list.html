@@ -1,0 +1,4 @@
+{{ define "main" }}
+{{ partial "title.html" . }}
+{{ partial "entries.html" .RegularPages.ByDate.Reverse }}
+{{ end }}

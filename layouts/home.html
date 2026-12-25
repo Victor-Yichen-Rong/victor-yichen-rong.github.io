@@ -1,0 +1,24 @@
+{{ define "main" }}
+{{ $zh := eq site.Language.Lang "zh" }}
+<section class="intro">
+  <div>
+    <h1>{{ site.Title }}</h1>
+    <p class="subtitle" lang="{{ if $zh }}en{{ else }}zh{{ end }}">{{ if $zh }}Beyond Medicine{{ else }}医学之外{{ end }}</p>
+    <p class="mission">{{ site.Params.description }}</p>
+  </div>
+  {{ $book := resources.Get "book.webp" | fingerprint }}
+  <img src="{{ $book.RelPermalink }}" width="1180" height="716" alt="" fetchpriority="high">
+</section>
+{{ $articles := where site.RegularPages "Section" "posts" }}
+{{ with $articles }}
+<section class="latest">
+  <div class="section-head"><h2>{{ i18n "recent" }}</h2><a href="{{ "posts/" | relLangURL }}">{{ i18n "all" }} ↗</a></div>
+  {{ partial "entries.html" (first 3 .ByDate.Reverse) }}
+</section>
+{{ end }}
+<section id="sections">
+  <div class="section-head"><h2>{{ i18n "indexTitle" }} <small>{{ if $zh }}Sections{{ else }}栏目索引{{ end }}</small></h2>
+  <a href="{{ "archives/" | relLangURL }}">{{ i18n "archive" }} {{ partial "glyph.html" "up" }}</a></div>
+  {{ partial "topics.html" . }}
+</section>
+{{ end }}

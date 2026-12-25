@@ -1,0 +1,6 @@
+<div class="topics">
+{{ range (site.GetPage "/categories").Pages.ByWeight }}
+<a href="{{ .RelPermalink }}"><span class="num">{{ printf "%02d" .Weight }}</span>
+<strong>{{ .Title }}</strong><em>{{ .Params.subtitle }}</em>{{ partial "glyph.html" "arrow" }}</a>
+{{ end }}
+</div>

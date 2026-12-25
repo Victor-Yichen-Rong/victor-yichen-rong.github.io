@@ -1,0 +1,3 @@
+<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format site.Params.dateFormat }}</time>
+{{ range .GetTerms "categories" }} · <a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}
+{{ if .Param "showReadingTime" }} · {{ i18n "read_time" .ReadingTime }}{{ end }}

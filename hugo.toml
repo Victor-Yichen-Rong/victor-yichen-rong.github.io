@@ -1,0 +1,47 @@
+baseURL = 'https://rongyichen242-design.github.io/'
+theme = 'PaperMod'
+defaultContentLanguage = 'zh'
+hasCJKLanguage = true
+timeZone = 'Asia/Shanghai'
+enableRobotsTXT = true
+[outputs]
+  home = ['HTML','RSS','JSON']
+  section = ['HTML']
+  taxonomy = ['HTML']
+  term = ['HTML']
+[taxonomies]
+  category = 'categories'
+  tag = 'tags'
+[markup.highlight]
+  noClasses = false
+[markup.tableOfContents]
+  startLevel = 2
+  endLevel = 3
+[params]
+  mainSections = ['posts']
+  defaultTheme = 'auto'
+  showPostNavLinks = true
+  showReadingTime = true
+  showToc = true
+  showFullTextInRSS = true
+  displayFullLangName = true
+  comments = false
+  [params.assets]
+    favicon = 'book.svg'
+    theme_color = '#204f42'
+[languages.zh]
+  title = '医学之外'
+  label = '中文'
+  locale = 'zh-CN'
+  weight = 1
+  [languages.zh.params]
+    description = '记录对中国医学教育、医学生培养与职业发展的思考。'
+    dateFormat = '2006 年 1 月 2 日'
+[languages.en]
+  title = 'Beyond Medicine'
+  label = 'English'
+  locale = 'en-US'
+  weight = 2
+  [languages.en.params]
+    description = 'Reflections on medical education, training and career paths in China.'
+    dateFormat = '2 January 2006'

@@ -1,0 +1,11 @@
+{{ define "main" }}
+{{ partial "title.html" . }}
+<div class="lookup" data-index="{{ "index.json" | relLangURL }}" data-empty="{{ i18n "nothing" }}" data-error="{{ i18n "failed" }}" data-scope="{{ i18n "scope" }}" data-loading="{{ i18n "loading" }}">
+<label>{{ partial "glyph.html" "search-icon" }}<input type="search" aria-label="{{ i18n "search" }}" autofocus autocomplete="off" placeholder="{{ i18n "searchHint" }}"></label>
+<p role="status">{{ i18n "scope" }}</p>
+<div id="hits"></div>
+<noscript><a href="{{ "archives/" | relLangURL }}">{{ i18n "archive" }} →</a></noscript>
+</div>
+{{ $js := resources.Get "js/lookup.js" | minify | fingerprint }}
+<script defer src="{{ $js.RelPermalink }}"></script>
+{{ end }}

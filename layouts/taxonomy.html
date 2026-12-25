@@ -1,0 +1,14 @@
+{{ define "main" }}
+{{ partial "title.html" . }}
+{{ if eq .Section "categories" }}
+{{ partial "topics.html" . }}
+{{ else }}
+<div class="taglist">
+{{ range .Pages.ByTitle }}
+<a href="{{ .RelPermalink }}">{{ .Title }} <sup>{{ len .RegularPages }}</sup></a>
+{{ else }}
+<p class="empty">{{ i18n "emptyTags" }}</p>
+{{ end }}
+</div>
+{{ end }}
+{{ end }}

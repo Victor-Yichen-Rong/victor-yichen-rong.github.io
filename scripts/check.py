@@ -13,15 +13,32 @@ origin = urlsplit(base)
 issues = []
 targets = []
 pages = {}
+posts = {}
 
 class Inspect(HTMLParser):
     def __init__(self):
         super().__init__()
         self.ids = set()
         self.headings = 0
+        self.post = False
+        self.language = None
+        self.alternates = {}
+        self.switch = None
+        self.published = None
 
     def handle_starttag(self, name, attrs):
         info = dict(attrs)
+        classes = info.get('class', '').split()
+        if name == 'html':
+            self.language = info.get('lang')
+        if name == 'h1' and 'post-title' in classes:
+            self.post = True
+        if name == 'link' and info.get('rel') == 'alternate' and 'hreflang' in info:
+            self.alternates[info['hreflang']] = urljoin(base, info['href'])
+        if name == 'a' and 'lang' in classes:
+            self.switch = urljoin(base, info['href'])
+        if name == 'time' and self.post and not self.published:
+            self.published = info.get('datetime')
         if name == 'h1':
             self.headings += 1
         if 'id' in info:
@@ -35,8 +52,27 @@ for file in root.rglob('*.html'):
     parser = Inspect()
     parser.feed(file.read_text('utf-8'))
     pages[file] = parser.ids
+    if parser.post:
+        url = parser.alternates.get(parser.language)
+        if not url:
+            issues.append(f'{file}: missing article URL for {parser.language}')
+        else:
+            posts[url] = parser
     if not parser.headings and 'http-equiv' not in file.read_text('utf-8').lower():
         issues.append(f'No h1 in {file}')
+
+# Check actual published pages, so drafts and future translations cannot
+# accidentally satisfy the bilingual publishing rule.
+for url, article in posts.items():
+    lang = 'en' if article.language == 'zh' else 'zh'
+    translated = article.alternates.get(lang)
+    partner = posts.get(translated)
+    if not partner or partner.language != lang:
+        issues.append(f'{url}: missing published {lang} translation')
+    elif article.switch != translated or partner.switch != url:
+        issues.append(f'{url}: language switch must point to the matching post')
+    elif article.published != partner.published:
+        issues.append(f'{url}: the two languages have different publication dates')
 
 for file in root.rglob('*.xml'):
     ET.parse(file)
@@ -72,4 +108,4 @@ for file,ref in targets:
 
 if issues:
     sys.exit('\n'.join(issues))
-print(f'OK: {len(pages)} HTML files, {len(targets)} references, bilingual search and RSS.')
+print(f'OK: {len(pages)} HTML files, {len(targets)} references, bilingual pairs={len(posts)//2}, search and RSS.')

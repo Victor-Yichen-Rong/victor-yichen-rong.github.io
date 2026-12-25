@@ -1,4 +1,4 @@
-baseURL = 'https://rongyichen242-design.github.io/'
+baseURL = 'https://victor-yichen-rong.github.io/'
 theme = 'PaperMod'
 defaultContentLanguage = 'zh'
 hasCJKLanguage = true

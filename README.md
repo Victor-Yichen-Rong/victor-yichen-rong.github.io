@@ -1,6 +1,6 @@
 # 医学之外 · Beyond Medicine
 
-[中文首页](https://rongyichen242-design.github.io/) · [English](https://rongyichen242-design.github.io/en/) · [发布记录](https://github.com/rongyichen242-design/rongyichen242-design.github.io/actions)
+[中文首页](https://victor-yichen-rong.github.io/) · [English](https://victor-yichen-rong.github.io/en/) · [发布记录](https://github.com/Victor-Yichen-Rong/victor-yichen-rong.github.io/actions)
 
 ## 日常写作
 

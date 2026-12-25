@@ -26,6 +26,9 @@ enableRobotsTXT = true
   showFullTextInRSS = true
   displayFullLangName = true
   comments = false
+  [params.contact]
+    email = 'rongyc2000@163.com'
+    linkedin = 'https://www.linkedin.com/in/victor-rong-yichen'
   [params.assets]
     favicon = 'book.svg'
     theme_color = '#204f42'

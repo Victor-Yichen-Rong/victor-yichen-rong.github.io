@@ -1,7 +1,7 @@
 {{- $items := slice -}}
 {{- range hugo.Sites -}}
   {{- range .Pages.ByDate.Reverse -}}
-    {{- if or (and .IsPage (or (eq .Section "posts") (eq .Layout "about"))) (eq .Kind "term") -}}
+    {{- if or .IsHome (and .IsPage (or (eq .Section "posts") (eq .Layout "about"))) (eq .Kind "term") -}}
       {{- $topics := slice -}}
       {{- range .GetTerms "categories" }}{{ $topics = $topics | append .Title }}{{ end -}}
       {{- $items = $items | append (dict "title" .Title "text" (printf "%s %s" .Description (.Plain | htmlUnescape) | strings.TrimSpace) "tags" (delimit (.Params.tags | default slice) " ") "topics" (delimit $topics " ") "url" .RelPermalink "lang" .Lang) -}}

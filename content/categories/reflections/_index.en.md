@@ -1,6 +1,6 @@
 {
-  "title": "Reflections on Growth",
-  "subtitle": "成长感悟",
+  "title": "Personal Notes",
+  "subtitle": "个人杂记",
   "weight": 7,
-  "description": "Notes on the moments that shape us in study, work and everyday life."
+  "description": "Notes on books, everyday life and things I notice along the way."
 }

@@ -40,10 +40,10 @@ tags: ["标签一", "标签二"]
 | 医学与产业 | medicine-and-business |
 | BD案例解读 | bd-case-studies |
 | 个人投资思考 | personal-investing |
-| 成长感悟 | reflections |
+| 个人杂记 | reflections |
 
 - 英文单独发布即可。译文使用同名前缀，如 `first-note.en.md`，Hugo 自动连接两篇。栏目取值两种语言通用。搜索同时覆盖两种语言，首页、归档与 RSS 按语言显示。
-- 已发布文章保留文件名。若需改网址，在新文件的头部添加 `aliases: ["/posts/旧短名/"]`。英文旧址加 /en/。替换个人介绍时编辑 content/about.zh.md 与 content/about.en.md 的正文。
+- 已发布文章保留文件名。若需改网址，在新文件的头部添加 `aliases: ["/posts/旧短名/"]`。英文旧址加 /en/。首页短介绍在 content/_index.zh.md 与 content/_index.en.md，联系信息在 hugo.toml。独立的求学与转行经历在 content/about.zh.md 与 content/about.en.md。
 - 图片可放在 static/images/ 下，用 `![说明](/images/文件名.webp)` 引用。上传前去掉敏感信息和不必要的元数据。
 
 ## 本地预览与维护

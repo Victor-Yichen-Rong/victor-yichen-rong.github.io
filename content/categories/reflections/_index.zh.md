@@ -1,6 +1,6 @@
 {
-  "title": "成长感悟",
-  "subtitle": "Reflections on Growth",
+  "title": "个人杂记",
+  "subtitle": "Personal Notes",
   "weight": 7,
-  "description": "关于学习、工作与生活中那些让人成长的时刻。"
+  "description": "读书、生活和日常见闻中的零散记录。"
 }

@@ -1,9 +1,9 @@
-{
-  "title": "About Me",
-  "layout": "about",
-  "hiddenInRSS": true
-}
+---
+title: About Me
+layout: about
+hiddenInRSS: true
+---
 
-Beyond Medicine is a personal blog about medical education, the training of medical students and career paths in China.
+## From Medical School to a New Career
 
-Essays appear in Chinese or English. Where a translation is available, you can switch languages on the article page.
+Why did I spend eight years studying medicine and then choose a career outside clinical practice? I’ll start with my time in the French-language program at Shanghai Jiao Tong University School of Medicine and trace the steps that led me to China’s pharmaceutical industry.

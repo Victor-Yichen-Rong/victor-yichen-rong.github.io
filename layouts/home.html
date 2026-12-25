@@ -9,6 +9,23 @@
   {{ $book := resources.Get "book.webp" | fingerprint }}
   <img src="{{ $book.RelPermalink }}" width="1180" height="716" alt="" fetchpriority="high">
 </section>
+{{ if .Content }}
+<section class="bio" aria-labelledby="bio-heading">
+  <header>
+    <h2 id="bio-heading">{{ .Params.bioHeading }}</h2>
+    <span lang="{{ if $zh }}en{{ else }}zh{{ end }}">{{ .Params.bioSubtitle }}</span>
+  </header>
+  <div class="bio-text">
+    {{ .Content }}
+    <a class="journey" href="{{ "about/" | relLangURL }}">{{ .Params.journey }} {{ partial "glyph.html" "arrow" }}</a>
+    <div class="contact">
+      <span>{{ .Params.contactLabel }}</span>
+      {{ with site.Params.contact.email }}<a href="mailto:{{ . }}">{{ . }}</a>{{ end }}
+      {{ with site.Params.contact.linkedin }}<a href="{{ . }}" rel="me noopener noreferrer" target="_blank">LinkedIn {{ partial "glyph.html" "up" }}</a>{{ end }}
+    </div>
+  </div>
+</section>
+{{ end }}
 {{ $articles := where site.RegularPages "Section" "posts" }}
 {{ with $articles }}
 <section class="latest">

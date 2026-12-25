@@ -1,10 +1,10 @@
 # 医学之外 · Beyond Medicine
 
-[中文首页](https://rongyichen242-design.github.io/) · [English](https://rongyichen242-design.github.io/en/) · [发布记录](../../actions)
+[中文首页](https://rongyichen242-design.github.io/) · [English](https://rongyichen242-design.github.io/en/) · [发布记录](https://github.com/rongyichen242-design/rongyichen242-design.github.io/actions)
 
 ## 日常写作
 
-1. 用本地编辑器写稿。也可在电脑上打开离线写作工具，填好标题、日期、栏目与标签，导出 Markdown。
+1. 用本地编辑器写稿。也可在电脑上打开配套的离线写作工具，填好标题、日期、栏目与标签，导出 Markdown。
 2. 确认文章可公开。打开 [文章文件夹](content/posts)，选择 **Add file → Upload files**，上传 Markdown 文件。若在线写作，选择 **Create new file**，使用下面的格式。
 3. 选择 **Commit changes**，提交到 main。查看 **Actions → Publish Beyond Medicine**，部署完成后刷新网站。修改文章时，打开原文件，点铅笔，改完再次提交。
 

@@ -172,3 +172,17 @@ a:hover .arrow { transform:translateX(5px); }
   .links { font-size:13px; }
 }
 @media(prefers-reduced-motion:reduce) { .arrow { transition:none; } }
+/* Keep the compact masthead on two rows even with a visible scrollbar. */
+@media(max-width:385px) {
+  html:lang(en) .brand .book { display:none; }
+  html:lang(en) .brand { font-size:clamp(14px,4.35vw,16px); }
+  html:lang(en) .links { font-size:12px; }
+  .tools .lang { font-size:14px; }
+}
+@media(min-width:641px) and (max-width:800px) {
+  html:lang(en) .intro h1 { font-size:5.45vw; }
+  html:lang(en) .topics a { grid-template-columns:45px 47% 1fr auto; }
+}
+@media(max-width:980px) {
+  html:lang(zh) .mission span { display:block; }
+}

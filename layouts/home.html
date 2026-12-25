@@ -4,7 +4,7 @@
   <div>
     <h1>{{ site.Title }}</h1>
     <p class="subtitle" lang="{{ if $zh }}en{{ else }}zh{{ end }}">{{ if $zh }}Beyond Medicine{{ else }}医学之外{{ end }}</p>
-    <p class="mission">{{ site.Params.description }}</p>
+    <p class="mission">{{ if and $zh (in site.Params.description "、") }}{{ $parts := split site.Params.description "、" }}{{ index $parts 0 }}、<span>{{ delimit (after 1 $parts) "、" }}</span>{{ else }}{{ site.Params.description }}{{ end }}</p>
   </div>
   {{ $book := resources.Get "book.webp" | fingerprint }}
   <img src="{{ $book.RelPermalink }}" width="1180" height="716" alt="" fetchpriority="high">

@@ -4,5 +4,3 @@
   "weight": 4,
   "description": "Connections between clinical needs, drug development and the healthcare industry."
 }
-
-

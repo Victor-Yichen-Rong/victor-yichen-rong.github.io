@@ -1,8 +1,9 @@
 {
-  "title": "医学教育",
-  "subtitle": "Medical Education",
+  "title": "医学教育与医生培养",
+  "subtitle": "Medical Education & Physician Training",
   "weight": 1,
-  "description": "从课堂、临床见习到住院医师培训，关注中国的医学教育与培养体系。"
+  "description": "从医学院课堂、临床轮转到住院医师培训，讨论医生和医师科学家如何成长。",
+  "aliases": [
+    "/categories/physician-scientist/"
+  ]
 }
-
-

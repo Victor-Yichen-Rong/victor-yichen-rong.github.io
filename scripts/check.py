@@ -45,7 +45,9 @@ for prefix in ('','en/'):
     file = root/prefix/'index.json'
     data = json.loads(file.read_text('utf-8'))
     assert {row['lang'] for row in data} == {'zh','en'}
-    assert len([r for r in data if '/categories/' in r['url']]) >= 10
+    for lang in ('zh','en'):
+        sections = {r['url'] for r in data if r['lang'] == lang and '/categories/' in r['url']}
+        assert len(sections) == 7, (lang, sections)
     targets.extend((file,r['url']) for r in data)
     feed = ET.parse(root/prefix/'index.xml')
     for item in feed.findall('./channel/item/link'):

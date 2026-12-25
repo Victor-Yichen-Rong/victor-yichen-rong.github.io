@@ -34,11 +34,13 @@ tags: ["标签一", "标签二"]
 
 | 栏目 | categories 取值 |
 |---|---|
-| 医学教育 | medical-education |
-| 医师科学家 | physician-scientist |
-| 职业发展 | career-development |
+| 医学教育与医生培养 | medical-education |
+| 医院与医生之外的选择 | career-development |
+| 医学生的准备与行动 | medical-students |
 | 医学与产业 | medicine-and-business |
-| 个人随笔 | reflections |
+| BD案例解读 | bd-case-studies |
+| 个人投资思考 | personal-investing |
+| 成长感悟 | reflections |
 
 - 英文单独发布即可。译文使用同名前缀，如 `first-note.en.md`，Hugo 自动连接两篇。栏目取值两种语言通用。搜索同时覆盖两种语言，首页、归档与 RSS 按语言显示。
 - 已发布文章保留文件名。若需改网址，在新文件的头部添加 `aliases: ["/posts/旧短名/"]`。英文旧址加 /en/。替换个人介绍时编辑 content/about.zh.md 与 content/about.en.md 的正文。
